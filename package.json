@@ -1,0 +1,45 @@
+{
+  "name": "security-check-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Electron + React desktop shell for SecurityCheck",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently \"npm:dev:renderer\" \"npm:dev:electron\"",
+    "dev:renderer": "vite",
+    "dev:electron": "wait-on tcp:5173 && cross-env SECURITY_CHECK_RENDERER_URL=http://127.0.0.1:5173 node scripts/dev-electron.js",
+    "build": "vite build",
+    "start": "electron .",
+    "dist": "npm run build && electron-builder"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.11",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "local.securitycheck.desktop",
+    "productName": "SecurityCheck",
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "app/**/*",
+      "pyproject.toml",
+      "README.md"
+    ],
+    "directories": {
+      "buildResources": "resources"
+    }
+  }
+}
